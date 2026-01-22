@@ -6,8 +6,17 @@ namespace Demo08
 {
    public abstract class Payment
 	{
-        public decimal Amount { get; set; }
-        public string TransactionId { get; set; }
+        protected Payment()
+        {
+            Console.WriteLine("iam in the base class constructor");
+        }
+        public decimal Amount
+        {
+            get;
+            set;
+        }
+        public string TransactionId { get;
+            set; }
         public DateTime PaymentDate { get; set; }
         public abstract bool ProcessPayment();
 		
@@ -16,12 +25,11 @@ namespace Demo08
         {
             Console.WriteLine("Payment Receipt");
             Console.WriteLine("----------------");
-            Console.WriteLine($"Transaction ID: {TransactionId}");
+            Console .WriteLine("base class output");
+			Console.WriteLine($"Transaction ID: {TransactionId}");
             Console.WriteLine($"Amount: {Amount:C}");
             Console.WriteLine($"Payment Date: {PaymentDate}");
             Console.WriteLine("----------------");
         }
-
-
 		}
 }

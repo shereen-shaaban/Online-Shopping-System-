@@ -6,26 +6,40 @@ namespace Demo08
 {
     public class CreditCardPayment : Payment
     {
+        public CreditCardPayment()
+        {
+			Console.WriteLine("credit class");
 
+		}
         public string CardNumber { get; set; }
-        public int CVV { get; set; }
+        public string CVV { get; set; }
         public DateTime ExpiryDate { get; set; }
         public override bool ProcessPayment()
         {
-            // Simulate credit card payment processing logic
-            if (Amount > 0)
+			Console.WriteLine("credit card  payment ");
+			if (Amount > 0)
             {
+                if(CVV.Length==2&& ExpiryDate>DateTime.Now)
                 PaymentDate = DateTime.Now;
-                // Additional logic for credit card processing can be added here
+				Console.WriteLine("credit card payment success");
 
-                return true;
+				return true;
             }
-            return false;
+			
+			return false;
         }
         public override string GetTransactionDetails()
         {
-            return $"[Credit Card] Transaction ID: {TransactionId}, Amount: {Amount:C}, Payment Date: {PaymentDate}";
-        }
+            if (ProcessPayment() == true)
+            {
+            return @$"[Credit Card]
+Transaction ID: { TransactionId},
+Amount: { Amount},
+Payment Date: { PaymentDate} "
+;
+            }
+            return "payment failed";
+		}
 
     
     }
