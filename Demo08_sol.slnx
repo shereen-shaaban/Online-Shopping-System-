@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="Demo08/Demo08.csproj" />
+  <Project Path="Employee Management System/Employee Management System.csproj" Id="6f61a6a7-3f03-472a-b317-a2f14564f07d" />
 </Solution>
